@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="app-version" content="2026-11-27a">
+    <meta name="app-version" content="2026-11-30a">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AZS 팀 플래너</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
@@ -4299,6 +4299,41 @@
             .cho-letters { gap: 6px 12px; }
             .cho-row button { flex-basis: 76px; }
         }
+        /* 📖 뻥 사전 */
+        .bf-area { background: linear-gradient(160deg, #3a2814, #16110b); border-color: rgba(251,191,36,0.42); }
+        .bf-area .cho-row button { background: #fbbf24; }
+        .bf-word { font-family: 'Nanum Myeongjo', 'Batang', serif; font-size: 38px; font-weight: bold; color: #fde68a; letter-spacing: 2px; text-shadow: 0 2px 12px rgba(251,191,36,0.25); }
+        .bf-pos { font-size: 13px; color: rgba(255,255,255,0.7); margin: 4px 0 12px; }
+        .bf-pos small { color: rgba(255,255,255,0.5); margin-left: 4px; }
+        .bf-status { font-size: 13px; color: #fef3c7; margin: 6px 0; line-height: 1.6; }
+        .bf-status small { color: rgba(255,255,255,0.55); }
+        .bf-status b { color: #fbbf24; }
+        .bf-mine { font-size: 13px; color: #fde68a; margin-top: 8px; }
+        .bf-mine small { color: rgba(255,255,255,0.5); }
+        .bf-chips { display: flex; justify-content: center; gap: 5px; flex-wrap: wrap; margin-top: 8px; font-size: 12px; }
+        .bf-chips span { padding: 2px 9px; border-radius: 10px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); }
+        .bf-chips small { color: rgba(255,255,255,0.55); align-self: center; }
+        .bf-opts { display: flex; flex-direction: column; gap: 8px; max-width: 640px; margin: 12px auto 0; text-align: left; }
+        .bf-opt { display: flex; gap: 10px; align-items: flex-start; width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.05); color: #fff; font-size: 14px; line-height: 1.5; text-align: left; cursor: pointer; font-family: inherit; }
+        .bf-opt:hover { border-color: rgba(251,191,36,0.6); }
+        .bf-opt .bf-l { flex: 0 0 24px; height: 24px; border-radius: 50%; background: rgba(251,191,36,0.22); color: #fde68a; font-weight: bold; font-size: 13px; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+        .bf-opt .bf-t { flex: 1; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+        .bf-opt .bf-by { display: block; font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 4px; }
+        .bf-opt .bf-voters { display: block; font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+        .bf-opt .bf-fool { color: #fca5a5; }
+        .bf-opt .bf-pick { font-style: normal; font-size: 12px; color: #fbbf24; }
+        .bf-opt.mine { opacity: 0.6; cursor: default; border-style: dashed; }
+        .bf-opt.picked { border-color: #fbbf24; background: rgba(251,191,36,0.14); }
+        .bf-opt.real, .bf-opt.fake { cursor: default; }
+        .bf-opt.real { border-color: #86efac; background: rgba(134,239,172,0.12); }
+        .bf-opt.real .bf-l { background: rgba(134,239,172,0.3); color: #dcfce7; }
+        .bf-result { font-size: 14px; color: #fde68a; margin: 4px 0 6px; }
+        .bf-last { max-width: 720px; margin: 0 auto 10px; font-size: 13px; color: rgba(255,255,255,0.75); text-align: center; }
+        .bf-last summary { cursor: pointer; padding: 6px; }
+        @media (max-width: 520px) {
+            .bf-word { font-size: 30px; }
+            .bf-opt { font-size: 13px; padding: 9px 10px; }
+        }
 
         .dq-area { padding: 16px; background: linear-gradient(160deg, #1e2a44, #141a2e); border-radius: 20px; border: 3px solid rgba(255,214,102,0.35); margin-bottom: 20px; }
         .dq-top { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -5319,6 +5354,7 @@
                     <button class="minigame-tab" onclick="switchMinigame('drawquiz')">🎨 그림 퀴즈</button>
                     <button class="minigame-tab" onclick="switchMinigame('soup')">🐢 거북이 수프</button>
                     <button class="minigame-tab" onclick="switchMinigame('cho')">🔤 초성 퀴즈</button>
+                    <button class="minigame-tab" onclick="switchMinigame('bluff')">📖 뻥 사전</button>
                     <button class="minigame-tab" onclick="switchMinigame('omok')">⚫ 오목</button>
                     <button class="minigame-tab" onclick="switchMinigame('omokai')">🤖 AI 오목</button>
                     <button class="minigame-tab" onclick="switchMinigame('chessai')">🤖 AI 체스</button>
@@ -5760,6 +5796,26 @@
                     <div class="leaderboard dodge-ranking">
                         <h4>🏆 이번 주 초성 퀴즈 랭킹 <small style="font-weight: normal; opacity: 0.6; font-size: 11px;">(월~일 · 컬렉션 아이콘을 지정한 사람만)</small></h4>
                         <div id="choRank" class="game-stats-table"><div class="gs-empty">아직 기록이 없어요</div></div>
+                    </div>
+                </div>
+
+                <!-- 📖 뻥 사전 패널 -->
+                <div class="minigame-panel" id="panel-bluff">
+                    <div class="cho-area bf-area">
+                        <div class="cho-head" id="bluffHead">뻥 사전을 불러오는 중…</div>
+                        <div class="cho-card" id="bluffCard"></div>
+                        <div class="cho-row" id="bluffRow" style="display:none">
+                            <input type="text" id="bluffInput" maxlength="60" autocomplete="off" placeholder="그럴듯한 가짜 뜻을 써 주세요" onkeydown="if (event.key === 'Enter' && !event.isComposing) bluffWrite()">
+                            <button id="bluffBtn" onclick="bluffWrite()">올리기</button>
+                        </div>
+                        <div class="cho-tools" id="bluffTools"></div>
+                        <div id="bluffLast"></div>
+                        <div class="cho-my" id="bluffMy"></div>
+                        <div class="pika-help">📖 아무도 모를 법한 <b>순우리말</b>이 나와요. 각자 <b>그럴듯한 가짜 뜻</b>을 지어 올리고, 진짜 뜻과 섞인 보기 중에서 <b>진짜를 찾는</b> 게임이에요 (단어 140개 · 진짜 뜻은 국립국어원 우리말샘에서 확인)<br>✍️ 가짜 뜻은 한 사람에 하나 (투표 전까지 고칠 수 있어요) · 사전처럼 "~하는 사람", "~하는 모양"으로 쓰면 더 잘 속아요<br>🗳️ 가짜 뜻이 3개 모이면 누구나 투표를 시작할 수 있어요 (6개가 되거나 3개 모이고 30분 지나면 자동) · 결과가 나오기 전까지 투표를 바꿀 수 있어요<br>📣 가짜 뜻을 쓴 사람이 모두 투표하면 결과가 공개돼요 (투표 3명 이상이면 15분 뒤 누구나 공개 가능)<br>🏆 진짜 뜻을 찾으면 <b>+2점</b> · 내 가짜 뜻에 속은 사람 1명당 <b>+1점</b> · 점수를 얻은 판마다 🪙 코인 1개 (하루 3개까지)<br>🙊 이미 뜻을 아는 단어면: 아무도 안 썼을 땐 🔄 다른 단어로 바꾸고, 이미 시작됐으면 가짜 뜻만 쓰고 투표는 쉬어 주세요</div>
+                    </div>
+                    <div class="leaderboard dodge-ranking">
+                        <h4>🏆 이번 주 뻥 사전 랭킹 <small style="font-weight: normal; opacity: 0.6; font-size: 11px;">(월~일 · 컬렉션 아이콘을 지정한 사람만)</small></h4>
+                        <div id="bluffRank" class="game-stats-table"><div class="gs-empty">아직 기록이 없어요</div></div>
                     </div>
                 </div>
 
@@ -9820,6 +9876,7 @@ ${text}
             setupDrawQuiz();
             setupSoup();
             setupCho();
+            setupBluff();
             setupWeeklyRankings();
             setupQnaListener();
             setupMafia();
@@ -11397,6 +11454,8 @@ ${text}
                 renderSoup();
             } else if (panel === 'cho') {
                 renderCho();
+            } else if (panel === 'bluff') {
+                renderBluff();
             } else if (panel === 'cross') {
                 if (crossG && crossG.state === 'playing' && crossG.paused) crossLastTs = 0;
                 drawCross();
@@ -23832,6 +23891,352 @@ ${keys}
             set('choRank', rows.length ? `<table><tr><th>순위</th><th>이름</th><th>점수</th><th>정답</th></tr>${rows.map(([k, x], i) => `
                     <tr class="${k === key ? 'dodge-me' : ''}"><td>${medal(i)}</td><td>${nameWithIcon(x.name || k)}</td><td class="dodge-best">${x.score || 0}</td><td>${x.solved || 0}</td></tr>`).join('')}</table>`
                 : `<div class="gs-empty">${Object.keys(choWeekly).length ? RANK_ICON_NOTICE : '아직 기록이 없어요'}</div>`);
+        }
+
+        // =====================================================
+        // 📖 뻥 사전 (2026-11-30): 아무도 모를 순우리말 하나 → 각자 그럴듯한 '가짜 뜻'을 씀 → 진짜 뜻과 섞어 투표
+        //  진짜를 고르면 +2점, 내 가짜 뜻에 속은 사람 1명당 +1점 · 점수를 얻은 판마다 🪙 코인 1개 (하루 3개까지)
+        //  팀이 같이 한 단어씩, 각자 편할 때 (모일 필요 없음)
+        //  데이터: bluff/state {id, no, at, last} · bluff/rounds/{id} {wi, at, no, defs{key:{name,text,at}}, voteAt, order[], votes{key:{name,pick,at}}, doneAt, claimed{key:점수}}
+        //          bluff/used/w{번호} · bluff/users/{key} {day, coin} · bluff_weekly/{주}/{key} {name, score, truth, fooled, rounds}
+        //  진짜 뜻은 국립국어원 우리말샘(표준국어대사전 수록 뜻풀이)에서 확인해 넣음 (2026-11-30)
+        // =====================================================
+        // [단어, 품사(n 명사·v 동사·a 형용사·d 부사), 진짜 뜻(가림)] — 기록은 번호로 하므로 새 단어는 반드시 맨 끝에만 추가할 것
+        const BLUFF_BANK = [
+            ["가납사니", "n", "uwonrzqgsDCtayOrfuOpKyOpLuOmIyOIUq46YWZ7EWJ7LKK7gALuqTbnsT4uqD4psDChdyOknuOIUq46GeJ7w2464OJ7"], ["곰비임비", "d", "=4CknuOIUq460K46AOY7YK46gQYnsjqgrTrlszbnsDSjGyOhzqOI02J782J7ggpgrDbsqTbnsPJjsDSrTuOsxqOI02J70Gr68y66"], ["데림추", "n", "uA5prDClKuOtluOtdyOIcG668yJ7BCK7gyJ7Em76gQYnszonrzqgsDClKuOiLuOpLuOIkC664S56gwosqD5lsjqgrDCtdyuhXyOIAy46PSK7"], ["너나들이", "n", "uQbnszqgsDCsfuOu3qOIUq46Qi56g4CtEuOtxqOIE2J7Qe66gQbnsb4lszLrrj4ltDCspuOtluOg2uOIgOr6YWZ7gg4irjpgrDCiLuOiEuOIcG66cSI7"],
+            ["노루잠", "n", "==gLg6J7gQpirjauqDCvduOgGuOI46r6Q6J7gA6sqjZltvrqrDCgnyOpTuOI02J7Kmr6"], ["그루잠", "n", "==gLg6J7gA6krDCnLyOpLuOIACr6ku46IeJ7omr6"], ["나비잠", "n", "=4CoeyOIUq46Q6J7gA6sqzqprzosrDCnhuOhcyOIsa664i66gQYnsTJjtDCkRuOIACr602J7EWJ7cK46TCr6"], ["발록구니", "n", "uwonrzqgsDClKuOiLuOpLuOhVyOjPuOIcSI70m66Aa46gQbnsb4lsDCtdyOvdyOIUq46YWZ7"],
+            ["짜장", "d", "=4CnhuOknuelgyOIweJ78Or6"], ["흰소리", "n", "==gLQe66gQpirDqlrDChdyejS2OiX2OIwm66sa66wGr6t+56cO56wGr6ggpgrDbsqzqprzosrDqlrDCnhuOvcyekeuOkeyOI02J7GeJ7Iu460y66wSY7"], ["잠포록하다", "a", "==gLku46GeJ7gAIsqDLuqzonrTJsrDCozqOrmuOkd2OI02J7gK46"], ["해찰", "n", "=4CqV2OIE2J7TeK7ggbprT6irDCtdyuhXyOsNuOuTyOIgOr6YWZ7Iu46EWJ7gA4psDZkrDChdyOjdyOinuOIUq46QeJ782J7"],
+            ["함초롬하다", "a", "uQ6irjZltTotrjKssDCozqOmV2OsfuOgnyOgwqOI02J71qI7oq66gQpirjonsDCpguOnEyOIYK46wGr6WCK7"], ["사부자기", "d", "==gLMKr6NO76ACr6gA6sqrYlsDCgnyOtdyOpTuOme2OIcG66EO76"], ["사로자다", "v", "==gLku46Q6J7gAbqrjZltz6isTJsrDbosDCozqOmV2+uquOIAeK7Ta46gQYnszYnsj4prDCtWyOmQuOIACr6kC668eJ7"], ["생게망게하다", "a", "=4CpLuuhXyOiLuOtsuOsE2OIgOr69+56kqI7R6J7RCr6gQbnsD5prDCmCuOtdyemPueiW2OIUq46YWZ7"],
+            ["아람", "n", "=4CpnuOtXyOIw+564er6gQpirDJmrDiLcOY7BOI7gwJkrDCgwqOhPuelgyOIIeK70aJ7oa56gwZorjIosDIosDCtWyetdyOII6Z7Ea76paL7gAIsqTInsDLlrDCrmuOmIyegDyOIYK4602J7kC76"], ["애오라지", "d", "==gLQe66gQpirTbprTbnsDCrXyOmV2OshyelwqOI8W66ZCo4wqJ7oKr6YCo4"], ["어루쇠", "n", "=4CuayOsxqOIgO56Me66gwJhsTYlsb6irDCozqOiwqOIMKr6YWZ7kO56YC76kO56YC76gwbprTbnsnptrD6hsDCmdyOhcyOsUuOIsa66sWr6"], ["옴니암니", "d", "==gLRaJ7oq66gQpirD4psDLlrDCmCuOsxqOmV2OiFyOIMKr69+56kqI7AKK7gA4pszYuqz6lsjZltDIjrDCkXyOvdyOIcWZ7IC66sWr6IeK7Q6J7"],
+            ["윤똑똑이", "n", "uA5prDClKuOtluOtdyOIEWJ7h6J7uK46gQYnszonrzqgsDClKuOmV2OtyyOIcWZ7FWJ7BiJ7gA6sqjpgrjpnsDCkeyOvY2OIMe66wir6Q6J7"], ["자발없다", "a", "==gLku46GeJ7gQbnsHLhsTYnsjLssDCozqejzuOgwqOI02J7Z+46JaZ7"], ["주니", "n", "==gLdaK7ruI7gQpirzbgrDpirDChdyOqV2OqjuOgnyOIcuI75q66"], ["지청구", "n", "==gLQe66gQpirb5psjrvqDChdy+uquOmeyOIY2J7M656sKI7r656EWJ7"],
+            ["짬짜미", "n", "uEpnsjJisDCmCuOtdyejGyevVyOIUq46YWZ7gA6sqz5psDCjnuOrmuOvBuOpTuOs4qOkeyOIMKr60W66oq66oK46"], ["찌그렁이", "n", "==gLM656sKI7gA7nrj7tqDClKuOkYuOIuM5psDClKuOsTyOI8W668a56gwZorD4psXrlsDCozqOgMuesE2OtsuOIMKr6QeJ7oK46"], ["트레바리", "n", "uwonrzqgsDCjLuOgnyOIE2J7pKr6xSI7gA7nrj7tqDClKuOkYuOIugaltTYlsvoosDCvluOs4qOmV2OgMuOmwuOIQeJ7Qe66ggZnsjqgrDCtdyuhXyOIgyJ702J7"], ["허룩하다", "a", "uQ6irHIosDCugyOtWyuhXyOIYK46wGr6ESK7"],
+            ["고샅", "n", "=4CtdyOrCyOIpq66oOr6gQpirDJmrDiL4ir6pq66oOr6gAYnsHoosDCmdyOhdyOinuOIoOr6cuI7"], ["가시버시", "n", "==gLQe66gQpirTbprTbnsDChVyeoeyurCuOI8W66ZCo4Aa76Aa76YCo4"], ["다따가", "d", "=4Cs4qOkeyekwqOI02J7GeJ7w246cK46"], ["도섭", "n", "uM5psDClKuOrmuOg2uOIE2J7V246AO76gwosq37nrTqisDKhsjJisDCozqunnueryyepKuOI02J7GeJ7FGL78OK7"],
+            ["마수걸이", "n", "uYJjtDChdyOtxqOvsuOIcG668yJ7M2J7YKL7gA5lsj6orjZltDCtdyOjeuOrCyOIUq46YWZ7sKI7l6J7"], ["매나니", "n", "==gLDKr6ggbnsD5vrDphsj6prDCozqOmV2OiLuOhVyOIAeK7AeK7ACr6gQ4jrzatqT4jrDCtsuOhVyOIMW56gAaltDChdyOvdyOIoqI70y66"], ["몽따다", "v", "=4CpLuOmV2OtyyOIUq460W66oq66gw6nrDotrzbnsDCnEyOtpuOvcyOieyOIgOr6MWJ7"], ["무람없다", "a", "==gLku46GeJ7gQbnsPosqDClKuOmV2OrLyOshyOIgOr6ACr68KI7gAbqrzLnsrYlsDCgnyOpC2OgnyOI8W66Y2J7IiJ7"],
+            ["바자위다", "a", "==gLku46GeJ7gQbnsv5prDCtayOrfuOu3qOiEuOI02J7IeK7xSI7"], ["벼리", "n", "uQ6irzZltDCpLuOiP2OIku464C66A+66kiJ7gQYnszLrrj7tqDCqyqeuLuOhVyeoeyOIuQIpsDCgdy+kGuOI0aJ7w+r6gwbprTZvsDSvqyOhcyOIY2J78y664er6"], ["살강", "n", "==gLYC76gSI7gArprz5krDCkXyesE2ekkyOI9K76ggZnsz4lsDotrDCrXyOmV2OhcyOIwir6Ta46gQrlsnrlsDCvluOhcyOsUuOIHa664er6"], ["시망스럽다", "a", "==gLku46I6J7gAIsqDbjrDCgdyug2q+knyOIcuI75q66"],
+            ["안다미로", "d", "=4CtdyujnuOIdG66E+46YmL7YS46gA5lsfoprj7tqDCtdy+gyqOIA2J70u46"], ["알심", "n", "ugpntDChnyOtsuOvVyOIku460O76wir60O76"], ["야로", "n", "uA5prDClKuOtluOtdyOIMKr6YC56NaI7gQYnsHpnsjJisDCmCuOtdyOiFyejGyOIUq46YWZ78y66I2K78y66wqJ7gA6sqjZltj4irTYlsDCgnyOtCuOrfuOnTuOIMKr6QeJ7oK46"], ["에움길", "n", "==gL4ir6gQpirDIsqTYlsz4jrDCnEyOjbyOkXyOIUq46Qi56g4Cu4qOIA2J79Wr6"],
+            ["웅숭깊다", "a", "==gLku46TS46gA6sqzagtDCtdy+ucuOIYK4602J7BCr6dOI7"], ["자리끼", "n", "uwLrrDClKuOkRuOIseJ7YWZ7Em76ASK7gA5lsH6przqprjLqrDCmdyOrmuOkeyOoeyOIseJ7YWZ7EyJ7gALuqz5isj4prDCgwqOpLuOkeyOIQeJ7kC76"], ["진솔", "n", "==gLDKr6ggbnszZorDIjrj7tqDygyqOiDyOIA2J7KWJ7gA4psjaurDChPuOiyuOIcWZ7gAIsqTInsDLlrDCoEyOhyuOIYK4602J73iJ7"], ["톺아보다", "v", "==gLku468SZ70KI7gwJhsTbqrDIsqjpgrDChVyuuG2OI02J7FOI7FOI7"],
+            ["투미하다", "a", "=4CpLuOmV2OlRuOIgOr6dSI7sa660aJ7"], ["한둔", "n", "uA4msj4gsD4psDChdyOpwuOIcSI7QeJ7w246cWZ7"], ["함함하다", "a", "uQ6irjZltTbprTbprD4psjJsrDCozqejeuOnTuOtzuOI02J74SY7"], ["헤살", "n", "==gLTeK7gA7nrj7tqDClKuOkYuOIugaltnKsrz7mtDCjyqug2q+knyOIE2J782J7"],
+            ["회두리", "n", "uAYorjKssDClKuOpYyOhVyOjPuOIQeJ7RSK7YK46gg6prDCmCuOtdyenBuOIoe66gwJhsD5lsHJpsDClKuOieyOI02J7/+56seJ7"], ["휘뚜루", "d", "ukqtsDIjrnqtsDIjrDCnhuOgMuOIUq46YmL7lu46"], ["가리사니", "n", "uwqprj4prT6isDClKuOieyOIYiI7gAaltj6irDJjtDCrXyOmV2OhwqOh2uOIE2J78y66sKI7"], ["고명딸", "n", "==gL4S564mJ7ggZnsH5psDCgdyujnuOIkO56EWJ7"],
+            ["골갱이", "n", "==gLsa66wGr6ESK7gQpirjJkrz6isHJpsDCmdyOvdyOIYK4602J7Qe66"], ["구메구메", "d", "=4CtdyOiL2OiL2OIMKr60W66oq66oK46"], ["꽃잠", "n", "==gLg6J7gQpirDpnsDCm7qOqV2OIcG668yJ7M2J7YKL7gAIsqDotrD6isDSkeuOoLyOIcWZ78iZ7wKr6"], ["난든집", "n", "==gL8OK7s6J7gQLuq35gsDCnEyOtWyetdyOIQeJ7QaI7"],
+            ["높드리", "n", "uM7sqDCgdyukGuOIY2J7wir6ceK7oOr6"], ["달구비", "n", "uQYurDClKuOgnyOhVy+nPyOI9OK79OK7gwosqXbtqDCvjyOhVyOI02J7cC76Xm76"], ["대궁", "n", "==gLlC76gQLuqjqgrDCkXy+hmuOu3qOIACr6ku465i66"], ["도린곁", "n", "uM7sqDChnyOuZyOIUq46KWJ7gA4psDIsqDCnhuOhzuOI02J7M656sKI7"],
+            ["동살", "n", "uQrgsfoltDClKuOm5yOh5uOIMW56gA4itDCtdyemPuOIQeJ79K76IOI7"], ["두남두다", "v", "=4CpLuOmV2OlRuOkRuOIE2J77q66Y6J7"], ["드레", "n", "=4CiS2esEyOIA2J7W6J7QCK7"], ["마뜩하다", "a", "==gLku46YWZ7Me66gQ6krDCkXyOjdyOinuOIVK76cCK7"],
+            ["말코지", "n", "uwqprD6sqjIsqDCtsuOmCuOIUq46QG56gQYlsz6irDCkXyOhcyOsUuOI9K76gw6lsjZltTInsDCs4qOuxqOIE2J70Gr68y66"], ["모꼬지", "n", "==gL82J7gQpirTbnsjqqrDCtdyOjeuOrCyOIs+56seJ7gwZorzbnsDCmdyulwuOI4er6gQpirDJmrDCm5yOleyOIYK4602J7Aa46"], ["미립", "n", "ukLorTpmsDCmCuOm5yOtdyOIcWZ7Yy66gAYnsvrlsDCrXyOmV2etG2OIE2J7YeZ79Kr6"], ["발쇠", "n", "uM5psDClKuOvjyOIkC66MWJ7gw5isD4pszIhrDCjyqOkXyOjeuOrCyOI4W66ku46gQrlsTrgrDpusDChdyOgwuOh5uOIY2J7oK46"],
+            ["보깨다", "v", "uQ6irD4psT7uqDpirDCjyqOmV2eg2uOsxqOIgOr6YWZ71u461u46gQbns3ohsDCtWyOmQuOiVyOIY6J7gAIsqTZmtzohsDCtdy+gyqOIA2J75i66"], ["부라퀴", "n", "==gLM656sKI7gQpirz5krzrsrTajrDCozqOsTyOI8W66wir6gQbqrTbnszbnsDCtayOnhuOtdyOIMKr6QeJ7guI7Q6J7"], ["비거스렁이", "n", "=4SgDyOhY2OIUq46AeK7EWJ7uK46gQbnsjKmsDLuqDCozqOi2uOI02J7M656UC76gA5lsTqkrDCowqOIACr6Em76"], ["사금파리", "n", "==gLBCr6wGK7gAYnsHpnsDChnyOtWyOq5qOIY2J7Ha664er6wir6sKI7"],
+            ["새줄랑이", "n", "=4CjeuOrCyOIcWZ7UaI79Kr6gA6sq75prXJosnKsrDCtdyuhXyOIsKr6MaI7"], ["서리병아리", "n", "=4CrmuOhVyekzuOIsmr6gwJhsD5lszYlsDCkXyOhdyOgwqOI4W6602J7"], ["설피", "n", "=4CoLy+pNuOIcWZ7BCK7TS46gQpirDIjrDCkXyepLuOlwuOIguI7g0ZorT4jrrYlsDCgnyOgnyOo5uOIQeJ7Ii46gwCnEyOkXyOgMuOgnyOIECr6wKI7"], ["소드락질", "n", "=4yknyOIUq46XWJ78m76gwbprTInsDLlrDCvsuOreyOIY2J7oK46"],
+            ["손방", "n", "=4CqUyOnGyOIUq460W66oq66gQIpsDCoV2OI8OK7EWJ7"], ["아퀴", "n", "u06krT6pr3ZgrDClKuOtluOtsuOinuOIE2J782J7"], ["안차다", "a", "uQ6irD4psTLrrzblsDCozquhXyOI02J7BKr6"], ["암상", "n", "==gLZ+46JaZ7gA7nrj7tqDClKuOkYuOIuwYnsj4prDClKuOtCuOIY6J7gQYnsj5gsDCozqOmV2Os4qOnLyOIE2J7oK46"],
+            ["어리보기", "n", "uA5prDClKuOtluOtdyOIEWJ7h6J7uK46gQYnszonrzqgsDCgdyenEyOrmuOtWyOIgOr6YWZ77q66gA4psD4psDotrT6irDCtdyemPueiW2OIYK4602J7Qe66"], ["여낙낙하다", "a", "==gLku46YWZ7lO46BOI7gAbqrDrmsz6nrz5krDotrDCozqeszqOI02J7IKZ7xSI7"], ["우두망찰하다", "v", "=4CpLuOtluOqquOI8W66UC76gAaltzIssTrlsDCrXyOmV2OqWuOqWuOvWyOI02J7guI7VCK7"], ["이물", "n", "=4Ch2uOg2uunVyOIY2J7wC76"],
+            ["입찬소리", "n", "==gLQe66gQpirjZltT7irXqnsDCjyqOm5yOmCuOgnyOIgOr6/+66gQYnsXKorXqirDCmCuOhcyOgnyOIY2J7wir6Q6J7"], ["자깝스럽다", "a", "=4CpLuOieyOIACr6w246gwZlt3IsszZuqDCtWyOtCuOI8W660K46J2Z7ggZnsTbnsDYnsnpirDCjyqOm5yOmCuOgnyOI02J7M656sKI7gAYnsrIosDCLYK46wGr6YWZ7Z+46JaZ7gw7nrjpssjbprTrlsDCm5yOinuOIACr602J7EWJ7wa660aJ7"], ["지망지망하다", "a", "uQ6irjonsDCgwqOsNuOIUq46Ay46R656QSL7gwosqjZltXJsr3rsqDCozquhXyOI02J7xSI7suI7wGK7"], ["책상물림", "n", "uA5prDClKuOtluOtdyOIEWJ7h6J7uK46gQYnszonrzqgsDClKuOtluOqquOIY6J7gQYnszbnsH4gsjLhsDCrXyOmV2OIMe66Aa761Or6Air6gQYlsnYlsDCkXyunVyOIBOI7FGL7"],
+            ["콩켸팥켸", "n", "uA5prDClKuOtluOtdyOIE2J7DKr6gwJkr37osXJsr37osTqkrDCnEyOrXyunEyOpSuOI02J78y66sKI7"], ["터수", "n", "uQ4jrXJosDCmCuOtdyOuO2elY2OIY2J702J70KI78a660KI7"], ["퉁바리", "n", "=4CleyOgV2OI0qJ7s+56kqI7Fq66BmY7"], ["파임내다", "v", "=4CpLuOmV2OIMKr6YmL70W664er6gw6lsjZltDCvluOrmuOjGyOI4W66ku46gA5lsHJpsjpgrDChdyOvFuOmdyOIcWZ7YmL782J7"],
+            ["해망쩍다", "a", "uQ6irjZltTZkrTYlsDCozqOmV2+uquOIAeK7YWZ7sa66BiJ7"], ["허발", "n", "uQZurTajrDCmCuOsxqeuouOIcG66Aa76oWZ7gQbnsb4lsDCtpuOtyyOIseJ7YWZ7Bar6ggpgrDbsqjonsDCpguOvjyut1qOIcuI75q66"], ["호드기", "n", "=4CrmuOvU2OIgO56Me66gwZorTInsDLlrDSinuOoG2OIaeK7AC76gwZltn4prT6psDCmCuOtdyOinyej7qOIY2J7AeK7ACr6gQLrrjpgrz5krTosrDCuluOpYyOvsuOIQeJ7gKL7ES76"], ["훈감하다", "a", "==gLku46LKK7gAIsqj4gsT4grDCozqOmV2OhnyOI02J7be66"],
+            ["희나리", "n", "==gLR6J7l6J7gwZltj4irTYlsDCgnyOtluOinuOIEGL7"], ["희떱다", "a", "=4CpLuOrB2OIACr602J7ASJ7ASJ7gQ4jrTYlsrYlsDCgnyOgnyOgwqOII6Z7JS46JS46"], ["몽구리", "n", "uwqprjLqrDCgdyuj5qOI5uI7UC76"], ["생때같다", "a", "==gLku46YWZ7hmK7Am66gQbnsb4lsDCiD2OI0y66EWJ7"],
+            ["우금", "n", "uALuqz5psj6sqDrgsDCgdyegiyOIgOr60W66MyY7ACr6gQpirTbprDZntDCie2ei4qOI02J78y66HO46cuI7"], ["어섯눈", "n", "=4CiIuOIUq46I6J7ggJisDCvzuOI8W66E+46VCK7gQotrDotrDCnV2OIY2J78y66sKI7"], ["엄발나다", "v", "==gLku46ACr6YK46Xm76gwZorDIjrzYnsj4prDCngyOIMKr60W66ku46gw7sqT6krjqgrDCgwqOhPuOnD2OIYK4602J7Z+46JaZ7"], ["왜자기다", "v", "=4CpLuOpTuOoWuOIMKr6YWZ7Eur6AeK7Q6J7BmJ7"],
+            ["조라떨다", "v", "==gLku460Wr6gwosq37nrTqis35pr3rsqDSnhuOhPuOm5yennuOIE2J782J7"], ["짜발량이", "n", "uQbsqzLrrDCmCuOtdyOjeuOrCyOIcC56gwosqD7ksDyuquOIcSI74CK782564er6ceK7"], ["너울가지", "n", "uQ6irjbprTbnsDCvluOhcyOsUuOIxSI7pqJ7s+Y7ggpgrTbnsHLhsTonsnptrDiLoSJ7caI7gQpirD4tqzqgsDCmeyOI8Or6oK46"], ["괴덕", "n", "=4CuvuesEyOIUq46YWZ7Z+46JaZ7gwosq3aorDbsqjosrDCozqevfuOpKyOoEyOmIyOI02J7GeJ7kuI7"],
+            ["길미", "n", "=4CiPuOIUq46YWZ7Jir6AeK7gwosqD5lsDpnszotqTYssDCnhuOgwqOgMuOI0OJ7gQKorzYurDChdyOiPuOIACr6Q6J70y66EGL7"], ["깐보다", "v", "==gLku460O76ga56gQYns3ohsDClKuOkYuOIuQ6irjZltDqirDIsqDCnhuOvcyejGyOjdyOinuOIseJ7YWZ7Ay46gA5lszomtDLuqDCmCuOtdyOuO2elY2OIka560aJ7"], ["끌밋하다", "a", "uQ6irjZltDausT6mtDCozqOmV2+lBuOq5qOIwqJ7ke66gAIsqTInsDLlrDCiDyOvmuOqwyOIYK4602J7RaJ7oq66"], ["너름새", "n", "==gLoSJ7caI7gQpirjZltDKhsz7osDChdyOvdyOIcSI7kC66MK76ga56gwZorD5prDCjyqevfuOpKyOkbyOnLyOIgOr69+564er6IS46"],
+            ["댓바람", "n", "uUqnsn7irDCozquiVyOIAeK70qI7cSI7gw6lsjZltn7irDCvluOjVuOIYK4602J782J7"], ["덩둘하다", "a", "uQ6ir3JhszqprTrlsDCozqOmV2OlRuOIwqJ7ke66"], ["뒤넘스럽다", "a", "=4CpLuOieyOIACr6w246gQ4psnKsrTbsqDCrXyOmV2emPueiW2OIMKr6YS46cCK78OK7"], ["마파람", "n", "uA5prDClKuOtluOtdyOIE2J7ZCo4NKZ7oK46YCo4gwCnhuOtWyOgdyOIY2J7kO56M656sKI7DG76"],
+            ["맞갖다", "a", "==gLku46ee66g0KvqDCkXy+mnueheyOIYK4602J7M2J7Ie66"], ["메지", "n", "=4SvduOqLuOIUq46YK46dG46gAIsqD4psDIsqDCnV2OIY2J782J7"], ["무녀리", "n", "=4CvBuOiDyOIoiJ7YK46gAIoszLqrDSpeyOgwqOIw2460qJ7ACr6gwbgrj4gsDCrmuOinuOIs+56seJ7gAYnsPrgrDCkXyOnD2OIcWZ7"], ["물마", "n", "=4CvsuOIUq460W66Q2Z7QOL7YS46gA5lsTInsDShVuOI8GY7Me66ggrmsTKorTrlsDCs4qOiLuOpLuOI02J7M656sKI7gwJhsDYmsDCtdyujnuOIACr6Em76"],
+            ["바람만바람만", "d", "=4SkWyOqquOIUq46ACr68256wS56ggLosTrlsjqlrDCrmuOgpuOIQeJ7kK56gwZorT4jrXJosDCnV2OjnuOI82J70O768256UC76"], ["버름하다", "a", "=4CpLuOieyOI4CK70aJ7MK76ggIuqDbosDCozquiVyOIAeK7ee66g0KvqDCtdyOiL2OIY2J70Gr68y66"], ["보짱", "n", "=4SifuOlayOIYK4602J7BCr6dOI7gwZltv4vqv4vqDCgdyOiS2OIQeJ7NaI7M2J7Ie66"], ["사위스럽다", "a", "=4CpLuOmV2em5yOvmuOv6qOIgOr6kO56gQbnszogrDpirDCnV2Ou4qOi2uOIQeJ7M2J7Ie66"],
+            ["아귀차다", "a", "uQ6irjZltj4irTYlsDCgnyOtdyuv6qOIY6J7gwosqD5lsjqgrDCtWyOuEy+s1qOI02J7M2J7Ie66"], ["애면글면", "d", "uEplsjqqrDClKuOsTyOI8W66gWJ7gAYnsbJsqDCozqOpguOqjuOtdyOIE2J782J7gQrmsjqsqDCkXyOme2OIcuI75q66"], ["어금버금하다", "a", "==gLku46GeJ7gAIsqTbnsjKssDCsB2OIQeJ7ASK7YiI7ggpgrT4jrXJosDCrXyOmV2+tKyOh5u+hXyOIcG66cSI7"], ["옹송그리다", "v", "uQ6irzqprj7tqnLmsDCnLyeuquOIMKr6ee66BOI7Bar6gQYnsjrqrDCjbyOpguOkRuOIYK46wGr6laL7"],
+            ["잡도리", "n", "=4CvdyOIUq46YWZ7NaI7ou46gwosqjZltT4lsDSnhuOhPuuiVyOIAeK7YC567q66Y6J7"], ["치사랑", "n", "==gLR656sKI7gA7nrj7tqDClKuOkYuOIugaltHpnrzqgsDChdyOjeuOrCy+lcyOkGyOI02J7M656sKI7r656EWJ7QaI7"], ["푼더분하다", "a", "uQ6ir37nrTqisD5gtDCozqOmV2OvI2OkRuOIACr6IOI7Amr6dOI7"], ["하리놀다", "v", "==gLku46YmL7UC76s+5682J7gwosqD5lszonrzqgsfJnsDCtWy+rcuOkX2OIE2J7oK46"],
+            ["헙헙하다", "a", "==gLku46YWZ7UK76Ay46gAbqrzLnsjonsDCtdyesEyetG2etcyOIgOr6YWZ7cC76cmZ7"], ["감때사납다", "a", "uQ6irnqgrzqgsDCozqOuEyetWyOI02J7M656sKI7"], ["하늬바람", "n", "uwonrTJsrDClKuOg2uOIcSI7QeJ79qK7cSI7"], ["홰", "n", "==gLAy46Je66gQLrrjpgrDCgdy+kGuOIs+56IeK7cG66ACr6gwosqnYlszbnrzKmsDCtdyerLuOIYK46IOI7gA5ls3ohsDSpeyerLuOIYK4602J7l6J7IOI7"]
+        ];
+        const BLUFF_POS = { n: '명사', v: '동사', a: '형용사', d: '부사' };
+        const BLUFF_MIN = 3, BLUFF_AUTO_OPEN = 6, BLUFF_OPEN_WAIT = 30 * 60000;          // 가짜 뜻 3개부터 투표 시작 가능 · 6개면 바로 · 3개 모이고 30분 지나면 자동
+        const BLUFF_REVEAL_MIN = 3, BLUFF_REVEAL_WAIT = 15 * 60000, BLUFF_AUTO_REVEAL = 3 * 3600000, BLUFF_ALL_WAIT = 5 * 60000;
+        const BLUFF_NEXT_WAIT = 10 * 60000, BLUFF_TRUTH = 2, BLUFF_COIN_DAY = 3, BLUFF_MAX = 60;
+        let bluffState = null, bluffStateLoaded = false, bluffRound = null, bluffRoundId = '', bluffRoundLoaded = false, bluffLast = null, bluffLastId = '';
+        let bluffUsed = {}, bluffUsers = {}, bluffWeekly = {}, bluffWeekKey = '', bluffReady = false, bluffBusy = false, bluffMaking = false, bluffClaiming = {}, bluffAuto = '';
+        const bluffItem = (i) => { const q = BLUFF_BANK[i] || ['', 'n', '']; return { w: q[0], pos: BLUFF_POS[q[1]] || '', def: dqDec(q[2]) }; };
+        const bluffPhase = (r) => !r ? '' : r.doneAt ? 'done' : r.voteAt ? 'vote' : 'write';
+        const bluffDefs = (r) => Object.entries((r && r.defs) || {}).filter(([, d]) => d && d.text).sort((a, b) => (a[1].at || 0) - (b[1].at || 0));
+        const bluffVotes = (r) => Object.entries((r && r.votes) || {}).filter(([, v]) => v && v.pick);
+        // 한 판의 내 점수: 진짜를 골랐으면 +2, 내 가짜 뜻을 고른 사람 1명당 +1
+        function bluffScoreOf(r, key) {
+            const votes = bluffVotes(r), mine = (r.votes || {})[key];
+            const truth = !!(mine && mine.pick === 'real'), fooled = votes.filter(([k, v]) => k !== key && v.pick === key).length;
+            return { truth, fooled, pts: (truth ? BLUFF_TRUTH : 0) + fooled, played: !!(mine || (r.defs || {})[key]) };
+        }
+        function setupBluff() {
+            if (!db || bluffReady) return;
+            bluffReady = true;
+            db.ref('bluff/state').on('value', snap => { bluffState = snap.val(); bluffStateLoaded = true; bluffBind(); if (!bluffState) bluffStartNext(); renderBluff(); });
+            db.ref('bluff/used').on('value', snap => { bluffUsed = snap.val() || {}; renderBluff(); });
+            db.ref('bluff/users').on('value', snap => { bluffUsers = snap.val() || {}; renderBluff(); });
+            bluffBindWeekly();
+            setInterval(() => { if (isMinigamePanelVisible('bluff')) renderBluff(); }, 5000);
+            setInterval(bluffBindWeekly, 60000);
+            // 지난 판들 중 내가 참여했는데 아직 점수를 안 받은 판이 있으면 받기 (자리를 비운 사이 끝난 판)
+            setTimeout(async () => {
+                try {
+                    const all = (await db.ref('bluff/rounds').limitToLast(15).once('value')).val() || {};
+                    for (const [id, r] of Object.entries(all)) if (r && r.doneAt) await bluffClaim(id, r);
+                } catch (e) { /* 다음에 다시 */ }
+            }, 4000);
+        }
+        function bluffBindWeekly() {
+            const wk = weekKeyOf();
+            if (!db || wk === bluffWeekKey) return;
+            if (bluffWeekKey) db.ref(`bluff_weekly/${bluffWeekKey}`).off();
+            bluffWeekKey = wk; bluffWeekly = {};
+            db.ref(`bluff_weekly/${wk}`).on('value', snap => { if (bluffWeekKey === wk) { bluffWeekly = snap.val() || {}; renderBluff(); } });
+        }
+        function bluffBind() {
+            const id = (bluffState && bluffState.id) || '', lastId = (bluffState && bluffState.last) || '';
+            if (id !== bluffRoundId) {
+                if (bluffRoundId) db.ref(`bluff/rounds/${bluffRoundId}`).off();
+                bluffRoundId = id; bluffRound = null; bluffRoundLoaded = false;
+                const inp = document.getElementById('bluffInput'); if (inp) { inp.value = ''; inp.dataset.for = ''; }
+                if (id) db.ref(`bluff/rounds/${id}`).on('value', snap => { if (bluffRoundId !== id) return; bluffRound = snap.val(); bluffRoundLoaded = true; renderBluff(); });
+            }
+            if (lastId !== bluffLastId) {
+                if (bluffLastId) db.ref(`bluff/rounds/${bluffLastId}`).off();
+                bluffLastId = lastId; bluffLast = null;
+                if (lastId) db.ref(`bluff/rounds/${lastId}`).on('value', snap => { if (bluffLastId !== lastId) return; bluffLast = snap.val(); renderBluff(); });
+            }
+        }
+        // 새 단어 열기 (지금 판이 끝났을 때, 또는 아직 아무도 가짜 뜻을 안 썼을 때 '다른 단어')
+        async function bluffStartNext(reroll) {
+            if (!db || bluffMaking || !bluffStateLoaded) return;
+            const prevId = (bluffState && bluffState.id) || null, prev = bluffRound;
+            if (prevId && !bluffRoundLoaded) return;
+            if (prevId && prev && !prev.doneAt && !(reroll && !prev.voteAt && !bluffDefs(prev).length)) return;
+            bluffMaking = true; renderBluff();
+            let ref = null, opened = false;
+            try {
+                const used = (await db.ref('bluff/used').once('value')).val() || {};
+                const all = BLUFF_BANK.map((_, i) => i), fresh = all.filter(i => !used['w' + i] && !(prev && prev.wi === i));
+                const pool = fresh.length ? fresh : all.filter(i => !(prev && prev.wi === i)).sort((a, b) => (used['w' + a] || 0) - (used['w' + b] || 0)).slice(0, 20);
+                const wi = pool[Math.floor(Math.random() * pool.length)];
+                ref = db.ref('bluff/rounds').push();
+                await ref.set({ wi, at: Date.now() });
+                // 다른 단어로 바꾼 판(아무도 안 쓴 판)은 '지난 판'으로 남기지 않음
+                const keepLast = prev && prev.doneAt ? prevId : ((bluffState && bluffState.last) || null);
+                const st = await raidTxn(db.ref('bluff/state'), cur => ((cur && cur.id) || null) !== prevId ? undefined : { id: ref.key, no: ((cur && cur.no) || 0) + (prev && prev.doneAt || !prevId ? 1 : 0), at: Date.now(), last: keepLast });
+                if (!st) return;   // 다른 사람이 먼저 엶
+                opened = true;
+                ref.update({ no: st.no });
+                db.ref(`bluff/used/w${wi}`).set(Date.now());
+                if (prevId && prev && !prev.doneAt) db.ref(`bluff/rounds/${prevId}`).remove();   // 바꾼 단어는 기록 없이 지움
+            } catch (e) {
+                console.warn('뻥 사전: 새 단어를 열지 못함', e);
+            } finally {
+                if (ref && !opened) ref.remove().catch(() => {});
+                bluffMaking = false; renderBluff();
+            }
+        }
+        function bluffCanPlay() {
+            if (!db) { alert('서버에 연결된 뒤에 할 수 있어요.'); return false; }
+            if (!localStorage.getItem('chat_nickname')) { alert('먼저 상단에서 이름을 입력해 주세요.'); return false; }
+            return !bluffBusy && !!bluffRound && !!bluffRoundId;
+        }
+        // 가짜 뜻 올리기 / 고치기 (투표가 시작되기 전까지)
+        async function bluffWrite() {
+            if (!bluffCanPlay()) return;
+            const id = bluffRoundId, inp = document.getElementById('bluffInput');
+            const text = String(inp.value || '').replace(/\s+/g, ' ').trim().slice(0, BLUFF_MAX);
+            if (bluffPhase(bluffRound) !== 'write') return;
+            if ([...text].length < 4) { alert('가짜 뜻을 4글자 이상 써 주세요. 사전처럼 "~하는 사람", "~하는 모양"처럼 쓰면 더 그럴듯해요!'); return; }
+            const it = bluffItem(bluffRound.wi);
+            if (dqNorm(text) === dqNorm(it.def)) { alert('그건 진짜 뜻이에요! 이 단어를 이미 알고 있으면 가짜 뜻만 쓰고 투표는 쉬어 주세요 😉'); return; }
+            const me = myGameName(), key = statKey(me);
+            bluffBusy = true; renderBluff();
+            try {
+                const res = await raidTxn(db.ref(`bluff/rounds/${id}`), cur => {
+                    if (!cur || cur.voteAt || cur.doneAt) return;
+                    cur.defs = cur.defs || {};
+                    const old = cur.defs[key];
+                    cur.defs[key] = { name: me, text, at: old && old.at ? old.at : Date.now() };
+                    return cur;
+                });
+                if (!res) { alert('방금 투표가 시작돼서 더 쓸 수 없어요. 투표에 참여해 주세요!'); return; }
+                inp.value = ''; inp.dataset.for = '';
+                showCoinNotification(0, '', '✍️ 가짜 뜻을 올렸어요! 몇 명이나 속을까요?');
+                if (bluffDefs(res).length >= BLUFF_AUTO_OPEN) bluffOpenVote(true);
+            } finally { bluffBusy = false; renderBluff(); }
+        }
+        // 투표 시작: 진짜 뜻과 가짜 뜻을 섞은 순서를 정해 둠 (모두에게 같은 순서)
+        async function bluffOpenVote(auto) {
+            if (!db || !bluffRound || bluffPhase(bluffRound) !== 'write') return;
+            const n = bluffDefs(bluffRound).length;
+            if (n < BLUFF_MIN) return;
+            if (!auto && !confirm(`가짜 뜻 ${n}개로 투표를 시작할까요? 시작하면 더는 가짜 뜻을 쓸 수 없어요.`)) return;
+            const id = bluffRoundId;
+            bluffBusy = true; renderBluff();
+            try {
+                await raidTxn(db.ref(`bluff/rounds/${id}`), cur => {
+                    if (!cur || cur.voteAt || cur.doneAt) return;
+                    const keys = Object.keys(cur.defs || {}).filter(k => cur.defs[k] && cur.defs[k].text);
+                    if (keys.length < BLUFF_MIN) return;
+                    const order = keys.concat('real');
+                    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+                    cur.order = order; cur.voteAt = Date.now();
+                    return cur;
+                });
+            } finally { bluffBusy = false; renderBluff(); }
+        }
+        // 투표 (결과가 나오기 전까지 바꿀 수 있음 · 내가 쓴 가짜 뜻에는 못 냄)
+        async function bluffVote(pick) {
+            if (!bluffCanPlay() || bluffPhase(bluffRound) !== 'vote') return;
+            const id = bluffRoundId, me = myGameName(), key = statKey(me);
+            if (pick === key) return;
+            bluffBusy = true; renderBluff();
+            try {
+                const res = await raidTxn(db.ref(`bluff/rounds/${id}`), cur => {
+                    if (!cur || !cur.voteAt || cur.doneAt || !(cur.order || []).includes(pick) || pick === key) return;
+                    cur.votes = cur.votes || {};
+                    cur.votes[key] = { name: me, pick, at: Date.now() };
+                    return cur;
+                });
+                if (!res) alert('방금 결과가 공개돼서 투표하지 못했어요.');
+            } finally { bluffBusy = false; renderBluff(); }
+        }
+        function bluffRevealState(r, now) {
+            const votes = bluffVotes(r), writers = bluffDefs(r).map(([k]) => k), age = now - (r.voteAt || now);
+            const allIn = writers.length > 0 && writers.every(k => (r.votes || {})[k]);
+            return {
+                votes: votes.length, allIn,
+                auto: (allIn && votes.length >= BLUFF_REVEAL_MIN && age >= BLUFF_ALL_WAIT) || (votes.length >= 2 && age >= BLUFF_AUTO_REVEAL),
+                manual: votes.length >= BLUFF_REVEAL_MIN && age >= BLUFF_REVEAL_WAIT,
+                waitMs: Math.max(0, BLUFF_REVEAL_WAIT - age)
+            };
+        }
+        async function bluffReveal(auto) {
+            if (!db || !bluffRound || bluffPhase(bluffRound) !== 'vote') return;
+            const s = bluffRevealState(bluffRound, Date.now());
+            if (!(auto ? s.auto : (s.manual || s.auto))) return;
+            if (!auto && !confirm('지금 결과를 공개할까요? 아직 투표하지 않은 사람은 이번 판 점수를 받을 수 없어요.')) return;
+            const id = bluffRoundId;
+            bluffBusy = true; renderBluff();
+            try { await raidTxn(db.ref(`bluff/rounds/${id}`), cur => { if (!cur || !cur.voteAt || cur.doneAt) return; cur.doneAt = Date.now(); return cur; }); }
+            finally { bluffBusy = false; renderBluff(); }
+        }
+        // 끝난 판의 내 점수 받기 (한 판에 한 번: claimed/{key}) → 주간 랭킹 + 코인 (점수를 얻은 판마다 1개, 하루 3개까지)
+        async function bluffClaim(id, r) {
+            if (!db || !r || !r.doneAt || !localStorage.getItem('chat_nickname')) return;
+            const me = myGameName(), key = statKey(me);
+            if (bluffClaiming[id] || (r.claimed && r.claimed[key] !== undefined)) return;
+            const sc = bluffScoreOf(r, key);
+            if (!sc.played) return;
+            bluffClaiming[id] = true;
+            try {
+                const ok = await raidTxn(db.ref(`bluff/rounds/${id}/claimed/${key}`), cur => cur !== null && cur !== undefined ? undefined : sc.pts);
+                if (ok === null) return;
+                db.ref(`bluff_weekly/${weekKeyOf(new Date(r.doneAt))}/${key}`).transaction(cur => {
+                    cur = cur || {}; cur.name = me;
+                    cur.score = (cur.score || 0) + sc.pts; cur.truth = (cur.truth || 0) + (sc.truth ? 1 : 0);
+                    cur.fooled = (cur.fooled || 0) + sc.fooled; cur.rounds = (cur.rounds || 0) + 1;
+                    return cur;
+                });
+                let got = 0;
+                if (sc.pts > 0) {
+                    const day = getLocalDateKey(new Date());
+                    const u = await raidTxn(db.ref(`bluff/users/${key}`), cur => {
+                        if (!cur || cur.day !== day) cur = { day, coin: 0 };
+                        if ((cur.coin || 0) >= BLUFF_COIN_DAY) return;
+                        cur.coin = (cur.coin || 0) + 1; cur.name = me;
+                        return cur;
+                    });
+                    if (u) {
+                        const paid = await raidTxn(db.ref(`minigame/${me}`), cur => {
+                            cur = cur || { coins: 0, weaponLevel: 0, weaponVer: 2, collection: [], gachaHistory: [] };
+                            cur.coins = (cur.coins || 0) + 1;
+                            return cur;
+                        });
+                        if (paid) got = 1;
+                    }
+                }
+                const w = bluffItem(r.wi).w;
+                const msg = sc.pts > 0
+                    ? `📖 '${w}' 결과: ${sc.truth ? '진짜 뜻을 찾았어요! ' : ''}${sc.fooled ? `${sc.fooled}명을 속였어요! ` : ''}+${sc.pts}점${got ? ' · 코인 +1' : ''}`
+                    : `📖 '${w}' 결과: 이번엔 점수가 없어요. 다음 단어에서 만회해요!`;
+                showCoinNotification(got, '', msg);
+            } catch (e) {
+                console.warn('뻥 사전: 점수를 받지 못함', e);
+            } finally { delete bluffClaiming[id]; }
+        }
+        function bluffOptionsHtml(r, key, reveal) {
+            const it = bluffItem(r.wi), defs = r.defs || {}, votes = bluffVotes(r), mine = (r.votes || {})[key];
+            return (r.order || []).map((k, i) => {
+                const real = k === 'real', d = defs[k], text = (real ? it.def : (d ? d.text : '(지워진 뜻)')).replace(/[.。\s]+$/, '');   // 끝 마침표는 모두 뗌 (사전 문장만 마침표가 있으면 진짜가 티 남)
+                const voters = votes.filter(([, v]) => v.pick === k).map(([, v]) => v.name || '');
+                const isMine = k === key, picked = mine && mine.pick === k;
+                let cls = 'bf-opt', by = '';
+                if (reveal) {
+                    cls += real ? ' real' : ' fake';
+                    by = (real ? '📖 <b>진짜 뜻</b> <small>(국립국어원 우리말샘)</small>' : `✍️ <b>${nameWithIcon(d ? d.name : '')}</b>님의 뻥${voters.length ? ` — <b class="bf-fool">${voters.length}명</b>을 속였어요 (+${voters.length}점)` : ''}`)
+                        + (voters.length ? `<span class="bf-voters">${real ? '🎯 찾은 사람: ' : '🙈 속은 사람: '}${voters.map(n => escapeHtml(n)).join(', ')}</span>` : '');
+                } else if (isMine) { cls += ' mine'; by = '✍️ 내가 쓴 가짜 뜻 (여기엔 투표할 수 없어요)'; }
+                if (picked) cls += ' picked';
+                const click = !reveal && !isMine ? ` data-k="${escapeHtml(k)}" onclick="bluffVote(this.dataset.k)"` : '';
+                return `<button class="${cls}"${click}${reveal || isMine ? ' tabindex="-1"' : ''}><span class="bf-l">${String.fromCharCode(65 + i)}</span><span class="bf-t">${escapeHtml(text)}${picked ? ' <em class="bf-pick">← 내 선택</em>' : ''}${by ? `<span class="bf-by">${by}</span>` : ''}</span></button>`;
+            }).join('');
+        }
+        function renderBluff() {
+            const head = document.getElementById('bluffHead');
+            if (!head || !isMinigamePanelVisible('bluff')) return;
+            const set = (id, html) => { const el = document.getElementById(id); if (el && el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html; } return el; };
+            if (!db) { head.textContent = '서버에 연결되면 뻥 사전이 열려요.'; return; }
+            const me = myGameName(), key = statKey(me), r = bluffRound, ph = bluffPhase(r), now = Date.now();
+            const row = document.getElementById('bluffRow'), inp = document.getElementById('bluffInput'), btn = document.getElementById('bluffBtn');
+            if (bluffStateLoaded && bluffState && bluffRoundLoaded && !r && !bluffMaking) bluffStartNext();   // 판이 사라졌으면 새로 엶
+            let tools = '';
+            if (!r) {
+                set('bluffHead', '<b>📖 뻥 사전</b>');
+                set('bluffCard', `<div class="cho-cat">${bluffMaking ? '새 단어를 고르는 중…' : '단어를 불러오는 중…'}</div>`);
+                row.style.display = 'none';
+            } else {
+                const it = bluffItem(r.wi), defs = bluffDefs(r), myDef = (r.defs || {})[key];
+                const badge = ph === 'write' ? '✍️ 가짜 뜻 쓰는 중' : ph === 'vote' ? '🗳️ 진짜 뜻 찾는 중' : '🎉 결과 공개';
+                set('bluffHead', `<b>📖 뻥 사전 ${r.no || (bluffState && bluffState.no) ? '#' + (r.no || bluffState.no) : ''}</b> <span class="cho-date">팀이 다 같이 하는 단어</span> <span class="cho-score">${badge}</span>`);
+                const word = `<div class="bf-word">${escapeHtml(it.w)}</div><div class="bf-pos">「${escapeHtml(it.pos)}」 <small>이 단어의 뜻은 무엇일까요?</small></div>`;
+                const chips = (arr, label) => arr.length ? `<div class="bf-chips"><small>${label}</small>${arr.map(n => `<span>${nameWithIcon(n)}</span>`).join('')}</div>` : '';
+                if (ph === 'write') {
+                    const n = defs.length, third = n >= BLUFF_MIN ? defs[BLUFF_MIN - 1][1].at || now : 0, left = third ? Math.max(0, BLUFF_OPEN_WAIT - (now - third)) : 0;
+                    const status = n < BLUFF_MIN ? `가짜 뜻이 <b>${BLUFF_MIN}개</b> 모이면 투표를 시작할 수 있어요 (지금 ${n}개)`
+                        : `가짜 뜻 <b>${n}개</b> 모임 · ${BLUFF_AUTO_OPEN}개가 되거나 ${Math.ceil(left / 60000)}분 뒤면 자동으로 투표가 시작돼요`;
+                    set('bluffCard', word + `<div class="bf-status">${status}</div>` + chips(defs.map(([, d]) => d.name), '✍️ 쓴 사람')
+                        + (myDef ? `<div class="bf-mine">내 가짜 뜻: “${escapeHtml(myDef.text)}” <small>(투표 전까지 고칠 수 있어요)</small></div>` : ''));
+                    row.style.display = '';
+                    if (inp.dataset.for !== bluffRoundId) { inp.dataset.for = bluffRoundId; inp.value = myDef ? myDef.text : ''; }
+                    inp.placeholder = myDef ? '고칠 가짜 뜻을 써 주세요' : '그럴듯한 가짜 뜻을 써 주세요 (예: 비가 그친 뒤 처마에서 떨어지는 물방울)';
+                    btn.disabled = bluffBusy; btn.textContent = bluffBusy ? '올리는 중…' : myDef ? '고치기' : '올리기';
+                    tools = `<button onclick="bluffOpenVote()" ${n < BLUFF_MIN || bluffBusy ? 'disabled' : ''}>🗳️ 투표 시작${n < BLUFF_MIN ? ` (${BLUFF_MIN}개부터)` : ''}</button>`
+                        + (!n ? `<button onclick="bluffStartNext(true)" ${bluffMaking ? 'disabled' : ''} title="아무도 가짜 뜻을 안 썼을 때만 바꿀 수 있어요">🔄 다른 단어 (아는 단어예요)</button>` : '');
+                    if (!bluffBusy && n >= BLUFF_MIN && (n >= BLUFF_AUTO_OPEN || left <= 0) && bluffAuto !== 'open' + bluffRoundId) { bluffAuto = 'open' + bluffRoundId; bluffOpenVote(true); }
+                } else if (ph === 'vote') {
+                    const s = bluffRevealState(r, now), mine = (r.votes || {})[key];
+                    const status = mine ? '투표했어요! 결과가 나오기 전까지 다른 뜻으로 바꿀 수 있어요.' : '이 중 <b>진짜 뜻</b>은 하나예요. 골라 주세요! (맞히면 +2점)';
+                    const when = s.allIn ? `가짜 뜻을 쓴 사람이 모두 투표했어요 → 곧 결과 공개` : `투표 ${s.votes}명 · 가짜 뜻을 쓴 사람이 모두 투표하면 결과가 공개돼요`;
+                    set('bluffCard', word + `<div class="bf-status">${status}<br><small>${when}</small></div><div class="bf-opts">${bluffOptionsHtml(r, key, false)}</div>`
+                        + chips(bluffVotes(r).map(([, v]) => v.name), '🗳️ 투표한 사람'));
+                    row.style.display = 'none';
+                    tools = `<button onclick="bluffReveal()" ${!(s.manual || s.auto) || bluffBusy ? 'disabled' : ''}>📣 결과 공개${s.votes < BLUFF_REVEAL_MIN ? ` (투표 ${BLUFF_REVEAL_MIN}명부터)` : s.waitMs > 0 && !s.auto ? ` (${Math.ceil(s.waitMs / 60000)}분 뒤)` : ''}</button>`;
+                    if (!bluffBusy && s.auto && bluffAuto !== 'reveal' + bluffRoundId) { bluffAuto = 'reveal' + bluffRoundId; bluffReveal(true); }
+                } else {
+                    const sc = bluffScoreOf(r, key);
+                    const best = bluffDefs(r).map(([k, d]) => ({ name: d.name, n: bluffVotes(r).filter(([, v]) => v.pick === k).length })).sort((a, b) => b.n - a.n)[0];
+                    const mineLine = sc.played ? `<div class="bf-result">${sc.truth ? '🎯 진짜 뜻을 찾았어요! +2점' : (r.votes || {})[key] ? '🙈 진짜 뜻을 못 찾았어요' : '🗳️ 이번엔 투표를 안 했어요'}${sc.fooled ? ` · ✍️ ${sc.fooled}명을 속였어요! +${sc.fooled}점` : ''} → <b>+${sc.pts}점</b></div>` : '';
+                    set('bluffCard', word + mineLine + (best && best.n ? `<div class="bf-status">🏆 이번 판 최고의 뻥쟁이: <b>${nameWithIcon(best.name)}</b> (${best.n}명 속임)</div>` : '')
+                        + `<div class="bf-opts">${bluffOptionsHtml(r, key, true)}</div>`);
+                    row.style.display = 'none';
+                    tools = `<button onclick="bluffStartNext()" ${bluffMaking ? 'disabled' : ''}>📖 새 단어 ▶</button>`;
+                    if (sc.played && !(r.claimed && r.claimed[key] !== undefined)) bluffClaim(bluffRoundId, r);
+                    if (now - r.doneAt >= BLUFF_NEXT_WAIT && bluffAuto !== 'next' + bluffRoundId) { bluffAuto = 'next' + bluffRoundId; bluffStartNext(); }
+                }
+            }
+            set('bluffTools', tools);
+            // 지난 판 결과 (지금 판이 결과 공개 전일 때)
+            const L = bluffLast && bluffLast.doneAt && ph !== 'done' ? bluffLast : null;
+            if (L && !(L.claimed && L.claimed[key] !== undefined) && bluffScoreOf(L, key).played) bluffClaim(bluffLastId, L);
+            set('bluffLast', L ? `<details class="bf-last"><summary>📜 지난 단어 <b>${escapeHtml(bluffItem(L.wi).w)}</b> 결과 보기</summary><div class="bf-opts">${bluffOptionsHtml(L, key, true)}</div></details>` : '');
+            const u = bluffUsers[key], coin = u && u.day === getLocalDateKey(new Date()) ? u.coin || 0 : 0;
+            const left = BLUFF_BANK.filter((_, i) => !bluffUsed['w' + i]).length;
+            set('bluffMy', `점수를 얻은 판마다 🪙 코인 1개 <small>(오늘 ${Math.min(coin, BLUFF_COIN_DAY)}/${BLUFF_COIN_DAY})</small> · 아직 안 나온 단어 <b>${left}</b>개`);
+            // 이번 주 랭킹 (컬렉션 아이콘을 지정한 사람만)
+            const rows = Object.entries(bluffWeekly).filter(([, x]) => x && x.score > 0 && hasRankIcon(x.name || '')).sort((a, b) => (b[1].score || 0) - (a[1].score || 0) || (b[1].fooled || 0) - (a[1].fooled || 0));
+            const medal = (i) => i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}`;
+            set('bluffRank', rows.length ? `<table><tr><th>순위</th><th>이름</th><th>점수</th><th>🎯 진짜 찾기</th><th>🙈 속인 사람</th></tr>${rows.map(([k, x], i) => `
+                    <tr class="${k === key ? 'dodge-me' : ''}"><td>${medal(i)}</td><td>${nameWithIcon(x.name || k)}</td><td class="dodge-best">${x.score || 0}</td><td>${x.truth || 0}</td><td>${x.fooled || 0}</td></tr>`).join('')}</table>`
+                : `<div class="gs-empty">${Object.keys(bluffWeekly).length ? RANK_ICON_NOTICE : '아직 기록이 없어요'}</div>`);
         }
 
         // =====================================================
