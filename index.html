@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="app-version" content="2026-12-01d">
+    <meta name="app-version" content="2026-12-01e">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AZS 팀 플래너</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
@@ -5817,7 +5817,7 @@
                         <div class="cho-tools" id="bluffTools"></div>
                         <div id="bluffLast"></div>
                         <div class="cho-my" id="bluffMy"></div>
-                        <div class="pika-help">📖 아무도 모를 법한 <b>순우리말</b>이 나와요. 각자 <b>그럴듯한 가짜 뜻</b>을 지어 올리고, 진짜 뜻과 섞인 보기 중에서 <b>진짜를 찾는</b> 게임이에요 (단어 140개 · 진짜 뜻은 국립국어원 우리말샘에서 확인)<br>✍️ 가짜 뜻은 한 사람에 하나 (투표 전까지 고칠 수 있어요) · 사전처럼 "~하는 사람", "~하는 모양"으로 쓰면 더 잘 속아요<br>🗳️ 가짜 뜻이 3개 모이면 누구나 투표를 시작할 수 있어요 (6개가 되거나 3개 모이고 30분 지나면 자동) · 결과가 나오기 전까지 투표를 바꿀 수 있어요<br>📣 가짜 뜻을 쓴 사람이 모두 투표하면 결과가 공개돼요 (투표 3명 이상이면 15분 뒤 누구나 공개 가능)<br>🏆 진짜 뜻을 찾으면 <b>+2점</b> · 내 가짜 뜻에 속은 사람 1명당 <b>+1점</b> · 점수를 얻은 판마다 🪙 코인 1개 (하루 3개까지)<br>🙊 이미 뜻을 아는 단어면: 아무도 안 썼을 땐 🔄 다른 단어로 바꾸고, 이미 시작됐으면 가짜 뜻만 쓰고 투표는 쉬어 주세요</div>
+                        <div class="pika-help">📖 아무도 모를 법한 <b>순우리말</b>이 나와요. 각자 <b>그럴듯한 가짜 뜻</b>을 지어 올리고, 진짜 뜻과 섞인 보기 중에서 <b>진짜를 찾는</b> 게임이에요 (단어 140개 · 진짜 뜻은 국립국어원 우리말샘에서 확인)<br>✍️ 가짜 뜻은 한 사람에 하나 (투표 전까지 고칠 수 있어요) · 사전처럼 "~하는 사람", "~하는 모양"으로 쓰면 더 잘 속아요<br>🗳️ 가짜 뜻이 <b>3개</b> 모이면 바로 투표가 시작돼요 · 📣 <b>3명</b>이 투표하면 바로 정답이 공개돼요 (빨리 쓰고 빨리 투표할수록 유리!)<br>🏆 진짜 뜻을 찾으면 <b>+2점</b> · 내 가짜 뜻에 속은 사람 1명당 <b>+1점</b> · 점수를 얻은 판마다 🪙 코인 1개 (하루 3개까지)<br>🙊 이미 뜻을 아는 단어면: 아무도 안 썼을 땐 🔄 다른 단어로 바꾸고, 이미 시작됐으면 가짜 뜻만 쓰고 투표는 쉬어 주세요</div>
                     </div>
                     <div class="leaderboard dodge-ranking">
                         <h4>🏆 이번 주 뻥 사전 랭킹 <small style="font-weight: normal; opacity: 0.6; font-size: 11px;">(월~일 · 컬렉션 아이콘을 지정한 사람만)</small></h4>
@@ -23957,8 +23957,9 @@ ${keys}
             ["헙헙하다", "a", "==gLku46YWZ7UK76Ay46gAbqrzLnsjonsDCtdyesEyetG2etcyOIgOr6YWZ7cC76cmZ7"], ["감때사납다", "a", "uQ6irnqgrzqgsDCozqOuEyetWyOI02J7M656sKI7"], ["하늬바람", "n", "uwonrTJsrDClKuOg2uOIcSI7QeJ79qK7cSI7"], ["홰", "n", "==gLAy46Je66gQLrrjpgrDCgdy+kGuOIs+56IeK7cG66ACr6gwosqnYlszbnrzKmsDCtdyerLuOIYK46IOI7gA5ls3ohsDSpeyerLuOIYK4602J7l6J7IOI7"]
         ];
         const BLUFF_POS = { n: '명사', v: '동사', a: '형용사', d: '부사' };
-        const BLUFF_MIN = 3, BLUFF_AUTO_OPEN = 6, BLUFF_OPEN_WAIT = 30 * 60000;          // 가짜 뜻 3개부터 투표 시작 가능 · 6개면 바로 · 3개 모이고 30분 지나면 자동
-        const BLUFF_REVEAL_MIN = 3, BLUFF_REVEAL_WAIT = 15 * 60000, BLUFF_AUTO_REVEAL = 3 * 3600000, BLUFF_ALL_WAIT = 5 * 60000;
+        // 2026-12-01: 결과가 너무 늦게 나온다는 의견 → 가짜 뜻 3개가 모이면 바로 투표, 3명이 투표하면 바로 정답 공개
+        const BLUFF_MIN = 3, BLUFF_AUTO_OPEN = 3;                       // 가짜 뜻 3개 → 바로 투표 시작
+        const BLUFF_REVEAL_MIN = 3, BLUFF_AUTO_REVEAL = 3 * 3600000;    // 투표 3명 → 바로 공개 (2명에서 멈춰 있으면 3시간 뒤 공개)
         const BLUFF_NEXT_WAIT = 10 * 60000, BLUFF_TRUTH = 2, BLUFF_COIN_DAY = 3, BLUFF_MAX = 60;
         let bluffState = null, bluffStateLoaded = false, bluffRound = null, bluffRoundId = '', bluffRoundLoaded = false, bluffLast = null, bluffLastId = '';
         let bluffUsed = {}, bluffUsers = {}, bluffWeekly = {}, bluffWeekKey = '', bluffReady = false, bluffBusy = false, bluffMaking = false, bluffClaiming = {}, bluffAuto = '';
@@ -24103,24 +24104,18 @@ ${keys}
                     cur.votes[key] = { name: me, pick, at: Date.now() };
                     return cur;
                 });
-                if (!res) alert('방금 결과가 공개돼서 투표하지 못했어요.');
+                if (!res) { alert('방금 결과가 공개돼서 투표하지 못했어요.'); return; }
+                if (bluffVotes(res).length >= BLUFF_REVEAL_MIN) { bluffBusy = false; await bluffReveal(true); }
             } finally { bluffBusy = false; renderBluff(); }
         }
         function bluffRevealState(r, now) {
-            const votes = bluffVotes(r), writers = bluffDefs(r).map(([k]) => k), age = now - (r.voteAt || now);
-            const allIn = writers.length > 0 && writers.every(k => (r.votes || {})[k]);
-            return {
-                votes: votes.length, allIn,
-                auto: (allIn && votes.length >= BLUFF_REVEAL_MIN && age >= BLUFF_ALL_WAIT) || (votes.length >= 2 && age >= BLUFF_AUTO_REVEAL),
-                manual: votes.length >= BLUFF_REVEAL_MIN && age >= BLUFF_REVEAL_WAIT,
-                waitMs: Math.max(0, BLUFF_REVEAL_WAIT - age)
-            };
+            const votes = bluffVotes(r), age = now - (r.voteAt || now);
+            return { votes: votes.length, auto: votes.length >= BLUFF_REVEAL_MIN || (votes.length >= 2 && age >= BLUFF_AUTO_REVEAL) };
         }
         async function bluffReveal(auto) {
             if (!db || !bluffRound || bluffPhase(bluffRound) !== 'vote') return;
             const s = bluffRevealState(bluffRound, Date.now());
-            if (!(auto ? s.auto : (s.manual || s.auto))) return;
-            if (!auto && !confirm('지금 결과를 공개할까요? 아직 투표하지 않은 사람은 이번 판 점수를 받을 수 없어요.')) return;
+            if (!s.auto) return;
             const id = bluffRoundId;
             bluffBusy = true; renderBluff();
             try { await raidTxn(db.ref(`bluff/rounds/${id}`), cur => { if (!cur || !cur.voteAt || cur.doneAt) return; cur.doneAt = Date.now(); return cur; }); }
@@ -24207,26 +24202,23 @@ ${keys}
                 const word = `<div class="bf-word">${escapeHtml(it.w)}</div><div class="bf-pos">「${escapeHtml(it.pos)}」 <small>이 단어의 뜻은 무엇일까요?</small></div>`;
                 const chips = (arr, label) => arr.length ? `<div class="bf-chips"><small>${label}</small>${arr.map(n => `<span>${nameWithIcon(n)}</span>`).join('')}</div>` : '';
                 if (ph === 'write') {
-                    const n = defs.length, third = n >= BLUFF_MIN ? defs[BLUFF_MIN - 1][1].at || now : 0, left = third ? Math.max(0, BLUFF_OPEN_WAIT - (now - third)) : 0;
-                    const status = n < BLUFF_MIN ? `가짜 뜻이 <b>${BLUFF_MIN}개</b> 모이면 투표를 시작할 수 있어요 (지금 ${n}개)`
-                        : `가짜 뜻 <b>${n}개</b> 모임 · ${BLUFF_AUTO_OPEN}개가 되거나 ${Math.ceil(left / 60000)}분 뒤면 자동으로 투표가 시작돼요`;
+                    const n = defs.length;
+                    const status = n < BLUFF_MIN ? `가짜 뜻이 <b>${BLUFF_MIN}개</b> 모이면 바로 투표가 시작돼요 (지금 <b>${n}</b>/${BLUFF_MIN}개)` : '가짜 뜻이 다 모였어요 → 투표를 시작하는 중…';
                     set('bluffCard', word + `<div class="bf-status">${status}</div>` + chips(defs.map(([, d]) => d.name), '✍️ 쓴 사람')
                         + (myDef ? `<div class="bf-mine">내 가짜 뜻: “${escapeHtml(myDef.text)}” <small>(투표 전까지 고칠 수 있어요)</small></div>` : ''));
                     row.style.display = '';
                     if (inp.dataset.for !== bluffRoundId) { inp.dataset.for = bluffRoundId; inp.value = myDef ? myDef.text : ''; }
                     inp.placeholder = myDef ? '고칠 가짜 뜻을 써 주세요' : '그럴듯한 가짜 뜻을 써 주세요 (예: 비가 그친 뒤 처마에서 떨어지는 물방울)';
                     btn.disabled = bluffBusy; btn.textContent = bluffBusy ? '올리는 중…' : myDef ? '고치기' : '올리기';
-                    tools = `<button onclick="bluffOpenVote()" ${n < BLUFF_MIN || bluffBusy ? 'disabled' : ''}>🗳️ 투표 시작${n < BLUFF_MIN ? ` (${BLUFF_MIN}개부터)` : ''}</button>`
-                        + (!n ? `<button onclick="bluffStartNext(true)" ${bluffMaking ? 'disabled' : ''} title="아무도 가짜 뜻을 안 썼을 때만 바꿀 수 있어요">🔄 다른 단어 (아는 단어예요)</button>` : '');
-                    if (!bluffBusy && n >= BLUFF_MIN && (n >= BLUFF_AUTO_OPEN || left <= 0) && bluffAuto !== 'open' + bluffRoundId) { bluffAuto = 'open' + bluffRoundId; bluffOpenVote(true); }
+                    tools = !n ? `<button onclick="bluffStartNext(true)" ${bluffMaking ? 'disabled' : ''} title="아무도 가짜 뜻을 안 썼을 때만 바꿀 수 있어요">🔄 다른 단어 (아는 단어예요)</button>` : '';
+                    if (!bluffBusy && n >= BLUFF_AUTO_OPEN && bluffAuto !== 'open' + bluffRoundId) { bluffAuto = 'open' + bluffRoundId; bluffOpenVote(true); }
                 } else if (ph === 'vote') {
                     const s = bluffRevealState(r, now), mine = (r.votes || {})[key];
                     const status = mine ? '투표했어요! 결과가 나오기 전까지 다른 뜻으로 바꿀 수 있어요.' : '이 중 <b>진짜 뜻</b>은 하나예요. 골라 주세요! (맞히면 +2점)';
-                    const when = s.allIn ? `가짜 뜻을 쓴 사람이 모두 투표했어요 → 곧 결과 공개` : `투표 ${s.votes}명 · 가짜 뜻을 쓴 사람이 모두 투표하면 결과가 공개돼요`;
+                    const when = `투표 <b>${s.votes}</b>/${BLUFF_REVEAL_MIN}명 · ${BLUFF_REVEAL_MIN}명이 투표하면 바로 정답이 공개돼요`;
                     set('bluffCard', word + `<div class="bf-status">${status}<br><small>${when}</small></div><div class="bf-opts">${bluffOptionsHtml(r, key, false)}</div>`
                         + chips(bluffVotes(r).map(([, v]) => v.name), '🗳️ 투표한 사람'));
                     row.style.display = 'none';
-                    tools = `<button onclick="bluffReveal()" ${!(s.manual || s.auto) || bluffBusy ? 'disabled' : ''}>📣 결과 공개${s.votes < BLUFF_REVEAL_MIN ? ` (투표 ${BLUFF_REVEAL_MIN}명부터)` : s.waitMs > 0 && !s.auto ? ` (${Math.ceil(s.waitMs / 60000)}분 뒤)` : ''}</button>`;
                     if (!bluffBusy && s.auto && bluffAuto !== 'reveal' + bluffRoundId) { bluffAuto = 'reveal' + bluffRoundId; bluffReveal(true); }
                 } else {
                     const sc = bluffScoreOf(r, key);
