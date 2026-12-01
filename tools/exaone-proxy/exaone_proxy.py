@@ -45,7 +45,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSION = 7
+VERSION = 8
 BACKGROUND = False  # --background: 창 없이 실행, 사용자에게 묻지 않음
 LOG_PATH = Path(__file__).with_name("exaone_proxy.log")
 HOST = "127.0.0.1"
@@ -88,7 +88,7 @@ def check_model_for(url: str) -> str:
 
 
 def check_body(model: str) -> bytes:
-    if model.lower().startswith("k-exaone_v2.5"):  # 항상 추론하는 모델: enable_thinking 대신 reasoning_effort
+    if model.lower().startswith(("k-exaone_v2.5", "exaone_v5")):  # 항상 추론하는 모델(K-EXAONE 2.5, EXAONE 5.0 alpha): enable_thinking 대신 reasoning_effort
         return json.dumps({"model": model, "messages": [{"role": "user", "content": "ping"}], "max_tokens": 16,
                            "reasoning_effort": "low"}).encode("utf-8")
     return json.dumps({"model": model, "messages": [{"role": "user", "content": "ping"}], "max_tokens": 1,
@@ -97,7 +97,7 @@ def check_body(model: str) -> bytes:
 
 MODEL_GONE = ("EXAONE 쪽에서 이 모델의 서비스가 내려가 있습니다 (키·주소는 정상). 2026-11-16부터 EXAONE 4.5(exaone-v4.5_33b)가 응답하지 않습니다 "
               "→ 팀플래너 AI 설정 → EXAONE → 모델 이름을 k-exaone_v2 로 바꾸세요 (지금 키·주소 그대로 됨). "
-              f"새 플랫폼({NEW_PLATFORM_URL}, docs.exaone.ai 키)을 쓴다면 모델 이름은 k-exaone_v2.5 입니다.")
+              f"새 플랫폼({NEW_PLATFORM_URL}, docs.exaone.ai 키)을 쓴다면 모델 이름은 exaone_v5.0_alpha(EXAONE 5.0 alpha) 또는 k-exaone_v2.5 입니다.")
 
 
 def call_exaone(target_url: str, api_key: str, body: bytes, timeout: int = 0) -> tuple[int, bytes]:
