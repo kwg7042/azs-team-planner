@@ -45,7 +45,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSION = 8
+VERSION = 9
 BACKGROUND = False  # --background: 창 없이 실행, 사용자에게 묻지 않음
 LOG_PATH = Path(__file__).with_name("exaone_proxy.log")
 HOST = "127.0.0.1"
@@ -558,11 +558,18 @@ def main() -> None:
     Handler.api_key = cfg["api_key"]
     Handler.stop_token = cfg["stop_token"]
     Handler.target_url = normalize_url(cfg.get("base_url"))
+    # 2026-12-01: Windows는 SO_REUSEADDR이면 같은 포트를 두 프로세스가 함께 열 수 있음 → 예전 키를 가진 옛 프록시가 떠 있어도
+    #  새 프록시가 조용히 같이 켜져서, 브라우저 요청은 옛 프록시(옛 키 → 401)로, 팀 공유는 새 프록시로 갈라졌음 → 같이 못 열게 막음
+    class _Server(ThreadingHTTPServer):
+        allow_reuse_address = os.name != "nt"
     try:
-        server = ThreadingHTTPServer((HOST, args.port), Handler)
+        server = _Server((HOST, args.port), Handler)
     except OSError as exc:
         print(f"포트 {args.port}을(를) 열 수 없습니다 ({exc}).")
-        print("이미 프록시가 켜져 있거나 다른 프로그램이 쓰고 있습니다. 켜져 있는 창이 있으면 그대로 쓰면 됩니다.")
+        print("이미 프록시가 켜져 있습니다 (예전 키를 가진 옛 프록시일 수 있어요). 새 키로 바꾸려면 옛 프록시부터 끄세요:")
+        print("  · 명령창에서: taskkill /F /IM pythonw.exe   (그래도 안 되면 taskkill /F /IM python.exe)")
+        print("  · 또는 작업 관리자 → 세부 정보 → pythonw.exe / python.exe → 작업 끝내기")
+        print("  그다음 이 프록시를 다시 실행하세요.")
         sys.exit(0 if BACKGROUND else 1)
     Handler.server_ref = server
     print("=" * 60)
