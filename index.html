@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="app-version" content="2026-12-01c">
+    <meta name="app-version" content="2026-12-01d">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AZS 팀 플래너</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
@@ -7230,6 +7230,7 @@
                 if (sec && sec < 300) return `EXAONE 서버에는 연결됐지만 답이 ${sec}초 안에 오지 않아 프록시가 끊었습니다. 지금 켜 둔 프록시는 예전 버전(대기 ${sec}초)입니다 → 그 프록시 창을 닫고, AI 설정 > EXAONE에서 새 로컬 프록시(exaone_proxy.py + EXAONE_proxy_start.bat, 대기 15분)를 내려받아 실행하세요.`;
                 return `EXAONE의 답이 ${sec ? sec + '초' : '프록시 대기 시간'} 안에 오지 않았습니다. 도면 수를 줄이거나 '깊게 생각하기'를 끄고 다시 시도하세요.`;
             }
+            if (status === 401 && /invalid api key format/i.test(t) && !/^(exaone-v4\.5_33b|k-exaone_v2(\.5)?)$/i.test(mdl)) return `EXAONE이 401(invalid api key format)을 돌려줬어요. 키가 아니라 모델 이름(${mdl})이 틀려도 이 오류가 나요 → AI 설정 → EXAONE → 모델 이름을 exaone-v4.5_33b 로 바꿔 보세요 (2026-12-01 확인: exaone-v4.5_33b 정상, exaone-v4.5 · exaone_v4.5 는 401).`;
             if (status === 401) return 'EXAONE이 API 키를 거부했습니다 (키가 틀렸거나 만료, 또는 키에 맞지 않는 주소). 새 플랫폼(docs.exaone.ai) 키는 발급 후 30일이 지나면 자동으로 만료되니, 새 키를 받아 프록시를 켠 PC(팀 공유면 공유 PC)에서 python exaone_proxy.py --reset 으로 다시 넣으세요. 최신 exaone_proxy.py는 시작할 때 키를 확인하고 다시 입력받아요.';
             if (status === 403) return '이 키로 EXAONE 접근이 허용되지 않았습니다.';
             if (status === 404) return '엔드포인트 주소나 모델명이 맞지 않습니다.';
@@ -7267,7 +7268,8 @@
             exaoneLastModel = payload.model;   // 오류 안내가 실제로 물어본 모델 이름을 쓰게
             const routes = exaoneRoutes(o.override);
             const tried = [];
-            for (const r of routes) {
+            let keyFail = null;   // 2026-12-01: 브라우저에 남은 예전 API 키로 직접 부르면 401 → 다음 경로(로컬 프록시·팀 공유)로 넘어감 (다 안 되면 그 401을 돌려줌)
+            for (const [ri, r] of routes.entries()) {
                 if (r.kind === 'relay') {
                     try { return { res: await exaoneRelayFetch(payload, o.signal), route: r }; }
                     catch (e) { if (e && e.name === 'AbortError') throw e; tried.push(r); continue; }
@@ -7277,6 +7279,10 @@
                 try {
                     const res = await fetch(r.url, { method: 'POST', headers, body: JSON.stringify(payload), signal: o.signal });
                     if (r.local) { try { localStorage.setItem('exaoneLocalOk', '1'); } catch (e) { /* noop */ } }
+                    if (r.kind === 'direct' && (res.status === 401 || res.status === 403) && ri < routes.length - 1) {
+                        console.warn(`EXAONE: 이 브라우저에 저장된 API 키가 거부됨(${res.status}) → 다음 경로로 시도 (AI 설정 → EXAONE → API Key 칸을 비우거나 새 키로 바꾸세요)`);
+                        keyFail = { res, route: r }; continue;
+                    }
                     return { res, route: r };
                 } catch (e) {
                     if (e && e.name === 'AbortError') throw e;
@@ -7284,6 +7290,7 @@
                     tried.push(r);
                 }
             }
+            if (keyFail) return keyFail;
             const err = new Error(exaoneConnectHelp(tried));
             err.code = 'connect';
             throw err;
