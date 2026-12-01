@@ -97,7 +97,7 @@ def check_body(model: str) -> bytes:
 
 MODEL_GONE = ("EXAONE 쪽에서 이 모델의 서비스가 내려가 있습니다 (키·주소는 정상). 2026-11-16부터 EXAONE 4.5(exaone-v4.5_33b)가 응답하지 않습니다 "
               "→ 팀플래너 AI 설정 → EXAONE → 모델 이름을 k-exaone_v2 로 바꾸세요 (지금 키·주소 그대로 됨). "
-              f"새 플랫폼({NEW_PLATFORM_URL}, docs.exaone.ai 키)을 쓴다면 모델 이름은 exaone_v5.0_alpha(EXAONE 5.0 alpha) 또는 k-exaone_v2.5 입니다.")
+              f"새 플랫폼({NEW_PLATFORM_URL}, docs.exaone.ai 키)을 쓴다면 모델 이름은 exaone_v4.5(이미지 읽음) · exaone_v5.0_alpha · k-exaone_v2.5 입니다.")
 
 
 def call_exaone(target_url: str, api_key: str, body: bytes, timeout: int = 0) -> tuple[int, bytes]:
