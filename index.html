@@ -7,6 +7,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <style>
         * {
             margin: 0;
@@ -4149,17 +4150,32 @@
         // 로그인 / 비밀번호 확인
         // =====================================================
         // ⚠️ 팀 비밀번호 설정
-        const TEAM_PASSWORD = "azs2026";
+        // 비밀번호는 코드에 두지 않고 Firebase Authentication 팀 공용 계정으로 확인합니다.
+        const TEAM_EMAIL = "TEAM_EMAIL_HERE"; // Firebase 콘솔에서 만든 팀 공용 계정 이메일로 바꾸세요
         
-        function checkPassword() {
+        async function checkPassword() {
             const input = document.getElementById('teamPassword').value.trim();
             const error = document.getElementById('loginError');
+            if (!input) return;
             
-            if (input === TEAM_PASSWORD) {
-                // 로그인 성공
-                document.getElementById('loginOverlay').classList.add('hidden');
+            let ok = false;
+            try {
+                if (typeof firebase === 'undefined' || !firebase.apps.length) {
+                    throw new Error('Firebase 초기화 전');
+                }
+                // 24시간 자동 로그인 기준 시각을 먼저 기록 (onAuthStateChanged 에서 확인)
                 localStorage.setItem('azs_logged_in', 'true');
                 localStorage.setItem('azs_login_time', Date.now().toString());
+                await firebase.auth().signInWithEmailAndPassword(TEAM_EMAIL, input);
+                ok = true;
+            } catch (e) {
+                console.error('로그인 실패:', e.code || e.message);
+                localStorage.removeItem('azs_logged_in');
+            }
+            
+            if (ok) {
+                // 로그인 성공 → DB 연결은 onAuthStateChanged 에서 시작
+                document.getElementById('loginOverlay').classList.add('hidden');
                 error.style.display = 'none';
             } else {
                 // 로그인 실패
@@ -4181,12 +4197,18 @@
                 return true;
             }
             
-            // 로그인 필요
+            // 로그인 필요 (24시간 지나면 Firebase 로그인도 해제)
             localStorage.removeItem('azs_logged_in');
+            if (typeof firebase !== 'undefined' && firebase.apps.length && firebase.auth().currentUser) {
+                firebase.auth().signOut();
+            }
             return false;
         }
         
         function logout() {
+            if (typeof firebase !== 'undefined' && firebase.apps.length) {
+                firebase.auth().signOut();
+            }
             localStorage.removeItem('azs_logged_in');
             localStorage.removeItem('azs_login_time');
             document.getElementById('loginOverlay').classList.remove('hidden');
@@ -6232,7 +6254,36 @@ ${text}
                 firebase.initializeApp(config);
             }
             
+            // 로그인이 확인된 뒤에만 DB 리스너를 붙입니다 (보안 규칙이 팀 계정만 허용)
+            if (!window.__azsAuthWatcher) {
+                window.__azsAuthWatcher = true;
+                firebase.auth().onAuthStateChanged((user) => {
+                    if (user && checkLoginStatus()) {
+                        startDatabase();
+                    } else {
+                        stopDatabase();
+                        document.getElementById('loginOverlay').classList.remove('hidden');
+                    }
+                });
+            }
+        }
+
+        function stopDatabase() {
+            if (!db) return;
+            try {
+                if (myPresenceRef) myPresenceRef.remove();
+                db.goOffline();
+            } catch (e) { /* 무시 */ }
+            db = null;
+            isConnected = false;
+            window.__azsDbStarted = false;
+        }
+
+        function startDatabase() {
+            if (window.__azsDbStarted) return; // 이미 연결됨
+            window.__azsDbStarted = true;
             db = firebase.database();
+            db.goOnline();
 
             // 연결 상태 실시간 감지
             db.ref('.info/connected').on('value', (snapshot) => {
